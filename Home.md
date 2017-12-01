@@ -1,4 +1,5 @@
-ntroduction to Deep Learning
+**Introduction to Deep Learning**
+
 Deep learning allows computational models that are composed of multiple processing layers to learn representations of data with multiple levels of abstraction.
 These methods have dramatically improved the state-of-the-art in speech recognition, visual object recognition, object detection and many other domains such as drug discovery and genomics.
 Deep learning is one of the leading tools in data analysis these days and one of the most common frameworks for deep learning is Keras.
@@ -20,14 +21,9 @@ A Perceptron Network can be designed to have multiple layers, leading to the Mul
 
 Single Layer Neural Network
 
-(Source: Python Machine Learning, S. Raschka)
-Weights Update Rule
+
 We use a gradient descent optimization algorithm to learn the Weights Coefficients of the model. 
 
-In every epoch (pass over the training set), we update the weight vector $w$ using the following update rule:
-$$
-w = w + \Delta w, \text{where } \Delta w = - \eta \nabla J(w)
-$$
 
 
 In other words, we computed the gradient based on the whole training set and updated the weights of the model by taking a step into the opposite direction of the gradient $ \nabla J(w)$.
@@ -35,25 +31,10 @@ In order to fin the optimal weights of the model, we optimized an objective func
 Furthermore, we multiply the gradient by a factor, the learning rate $\eta$ , which we choose carefully to balance the speed of learning against the risk of overshooting the global minimum of the cost function.
 Gradient Descent
 In gradient descent optimization, we update all the weights simultaneously after each epoch, and we define the partial derivative for each weight $w_j$ in the weight vector $w$ as follows:
-$$
-\frac{\partial}{\partial w_j} J(w) = \sum_{i} ( y^{(i)} - a^{(i)} )  x^{(i)}_j
-$$
-Note: The superscript $(i)$ refers to the i-th sample. The subscript $j$ refers to the j-th dimension/feature
-Here $y^{(i)}$ is the target class label of a particular sample $x^{(i)}$ , and $a^{(i)}$ is the activation of the neuron
-(which is a linear function in the special case of Perceptron).
-We define the activation function $\phi(\cdot)$ as follows:
-$$
-\phi(z) = z = a = \sum_{j} w_j x_j = \mathbf{w}^T \mathbf{x}
-$$
+
 Binary Classification
 While we used the activation $\phi(z)$ to compute the gradient update, we may use a threshold function (Heaviside function) to squash the continuous-valued output into binary class labels for prediction:
-$$
-\hat{y} = 
-\begin{cases}
-    1 &amp; \text{if } \phi(z) \geq 0 \\
-    0 &amp; \text{otherwise}
-\end{cases}
-$$
+
 Building Neural Nets from scratch
 Idea:
 We will build the neural networks from first principles. We will create a very simple model and understand how it works. We will also be implementing backpropagation algorithm.
@@ -66,47 +47,33 @@ If you want a sneak peek of alternate (production ready) implementation of Perce
 from sklearn.linear_model import Perceptron
 Introducing the multi-layer neural network architecture
 
-(Source: Python Machine Learning, S. Raschka)
+
 Now we will see how to connect multiple single neurons to a multi-layer feedforward neural network; this special type of network is also called a multi-layer perceptron (MLP).
 The figure shows the concept of an MLP consisting of three layers: one input layer, one hidden layer, and one output layer.
+
 The units in the hidden layer are fully connected to the input layer, and the output layer is fully connected to the hidden layer, respectively.
 If such a network has more than one hidden layer, we also call it a deep artificial neural network.
 Notation
 we denote the ith activation unit in the lth layer as $a_i^{(l)}$ , and the activation units $a_0^{(1)}$ and  $a_0^{(2)}$ are the bias units, respectively, which we set equal to $1$. 
 
 The activation of the units in the input layer is just its input plus the bias unit:
-$$
-\mathbf{a}^{(1)} = [a_0^{(1)}, a_1^{(1)}, \ldots, a_m^{(1)}]^T = [1, x_1^{(i)}, \ldots, x_m^{(i)}]^T
-$$
 
-
-Note: $x_j^{(i)}$ refers to the jth feature/dimension of the ith sample
 Notes on Notation (usually) Adopted
 The terminology around the indices (subscripts and superscripts) may look a little bit confusing at first. 
 
-You may wonder why we wrote $w_{j,k}^{(l)}$ and not $w_{k,j}^{(l)}$ to refer to the weight coefficient that connects the kth unit in layer $l$ to the jth unit in layer $l+1$. 
 
 What may seem a little bit quirky at first will make much more sense later when we vectorize the neural network representation. 
 
-For example, we will summarize the weights that connect the input and hidden layer by a matrix $$ W^{(1)} \in \mathbb{R}^{h×[m+1]}$$
-where $h$ is the number of hidden units and $m + 1$ is the number of hidden units plus bias unit.
-
-(Source: Python Machine Learning, S. Raschka)
 Forward Propagation
 Starting at the input layer, we forward propagate the patterns of the training data through the network to generate an output.
 Based on the network's output, we calculate the error that we want to minimize using a cost function that we will describe later.
 We backpropagate the error, find its derivative with respect to each weight in the network, and update the model.
 Sigmoid Activation
 
-(Source: Python Machine Learning, S. Raschka)
 
-(Source: Python Machine Learning, S. Raschka)
-
-(Source: Python Machine Learning, S. Raschka)
 Backward Propagation
 The weights of each neuron are learned by gradient descent, where each neuron's error is derived with respect to it's weight.
 
-(Source: Python Machine Learning, S. Raschka)
 Optimization is done for each layer with respect to the previous layer in a technique known as BackPropagation.
 
 (The following code is inspired from these terrific notebooks)
